@@ -172,7 +172,7 @@ function App() {
         <a className="brand" href="#inicio" aria-label="Excave, inicio" onClick={closeMenu}><img className="brand-mark" src="/excave-logo-cortado.jpg" alt="Excave" /></a>
         <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? 'Pechar' : 'Menú'} <span>{menuOpen ? '×' : '☰'}</span></button>
         <nav id="navigation" className={menuOpen ? 'navigation open' : 'navigation'} aria-label="Navegación principal">
-          <a href="#nos" onClick={closeMenu}>Sobre nós</a><a href="#servizos" onClick={closeMenu}>Servizos</a><a href="#proxectos" onClick={closeMenu}>Maquinaria</a>
+          <a href="#servizos" onClick={closeMenu}>Servizos</a><a href="#proxectos" onClick={closeMenu}>Maquinaria</a>
           <a className="nav-contact" href="#contacto" onClick={closeMenu}>Falamos?</a>
         </nav>
       </header>

@@ -125,7 +125,7 @@ textarea:focus-visible {
 .hero-carousel-controls {
   position: absolute;
   bottom: 30px;
-  right: 6%;
+  left: 6%;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -272,7 +272,7 @@ textarea:focus-visible {
 
 .whatsapp-float {
   position: fixed;
-  left: 20px;
+  right: 20px;
   bottom: 20px;
   z-index: 4;
   display: flex;
