@@ -279,6 +279,30 @@ textarea:focus-visible {
   border-top-color: #36416e;
 }
 
+.whatsapp-float {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #137b43;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+}
+
+.whatsapp-float:hover {
+  background: #0e6235;
+}
+
+.whatsapp-float svg {
+  width: 30px;
+  height: 30px;
+}
+
 @media (max-width: 800px) {
   .brand-mark {
     max-width: 176px;

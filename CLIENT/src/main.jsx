@@ -61,7 +61,7 @@ function HeroCarousel() {
 }
 
 const services = [
-  { title: 'Movemento de terras', text: 'Preparamos o terreo para facer posible cada proxecto.', icon: 'terrain' },
+  { title: 'Movemento de terras', icon: 'terrain' },
   { title: 'Captacións de auga', icon: 'water' },
   { title: 'Espazos públicos', text: 'Prazas, parques, fontes, beirarrúas...', icon: 'park' },
   { title: 'Canalizacións', icon: 'pipes' },
@@ -225,6 +225,12 @@ function App() {
         </div></section>
       </main>
       <footer className="footer"><div className="footer-top"><a className="brand footer-brand" href="#inicio"><img className="brand-mark" src="/excave-logo-cortado.jpg" alt="Excave" /></a><a className="back-top" href="#inicio">VOLVER ARRIBA ↑</a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} EXCAVE</span><span>OBRA CIVIL &amp; CONSTRUCIÓN</span><span>REMEXEMOS A TERRA</span></div></footer>
+      <a className="whatsapp-float" href="https://wa.me/34687494294" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp (abre nunha nova pestana)" title="Contactar por WhatsApp">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20 11.5a8.5 8.5 0 0 1-12.5 7.5L4 20l1-3.5a8.5 8.5 0 1 1 15-5Z" />
+          <path d="M9 8.5c.3 2.8 2.7 5.2 5.5 5.5l1-1.2 1.8.9c-.2 1.1-.9 1.8-2 1.8-3.8-.2-7.5-3.9-7.7-7.7 0-1.1.7-1.8 1.8-2l.9 1.8L9 8.5Z" />
+        </svg>
+      </a>
     </>
   );
 }
