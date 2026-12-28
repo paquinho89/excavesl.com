@@ -95,10 +95,69 @@ textarea:focus-visible {
 }
 
 .hero-image {
+  background: none;
+}
+
+.hero-slide,
+.hero-image::after {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-slide {
+  background-position: center 53%;
+  background-size: cover;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.hero-slide.active {
+  opacity: 1;
+}
+
+.hero-image::after {
+  content: '';
   background:
     linear-gradient(90deg, rgba(8, 18, 72, .82) 0%, rgba(14, 33, 112, .48) 48%, rgba(16, 23, 53, .12) 100%),
-    linear-gradient(0deg, rgba(9, 18, 62, .42), transparent 45%),
-    url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2200&q=85') center 53%/cover;
+    linear-gradient(0deg, rgba(9, 18, 62, .42), transparent 45%);
+}
+
+.hero-carousel-controls {
+  position: absolute;
+  bottom: 30px;
+  right: 6%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-carousel-dot {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hero-carousel-dot.active {
+  background: #fff;
+}
+
+.hero-carousel-toggle {
+  border: 1px solid rgba(255, 255, 255, .8);
+  padding: 8px 12px;
+  background: rgba(16, 23, 53, .5);
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    transition: none;
+  }
 }
 
 .hero-eyebrow,

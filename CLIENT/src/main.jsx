@@ -8,6 +8,58 @@ const Arrow = ({ diagonal = false }) => (
   </svg>
 );
 
+const heroImages = [
+  '/images/IMG_20260625_190154_347.jpg',
+  '/images/IMG_20260901_104848_465.jpg',
+  '/images/IMG_20261014_173426_165.jpg',
+];
+
+function HeroCarousel() {
+  const [activeImage, setActiveImage] = useState(0);
+  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  useEffect(() => {
+    if (!playing) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveImage((current) => (current + 1) % heroImages.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [playing]);
+
+  return (
+    <>
+      <div className="hero-image" aria-hidden="true">
+        {heroImages.map((image, index) => (
+          <div
+            key={image}
+            className={`hero-slide${index === activeImage ? ' active' : ''}`}
+            style={{ backgroundImage: `url("${image}")` }}
+          />
+        ))}
+      </div>
+      <div className="hero-content">
+        <div className="eyebrow hero-eyebrow"><span /> OBRA CIVIL &amp; CONSTRUCIÓN</div>
+        <h1>Remexemos<br /> <em>a terra</em></h1>
+      </div>
+      <div className="hero-carousel-controls" role="group" aria-label="Controis das imaxes da portada">
+        {heroImages.map((image, index) => (
+          <button
+            key={image}
+            type="button"
+            className={`hero-carousel-dot${index === activeImage ? ' active' : ''}`}
+            aria-label={`Mostrar imaxe ${index + 1}`}
+            aria-pressed={index === activeImage}
+            onClick={() => setActiveImage(index)}
+          />
+        ))}
+        <button type="button" className="hero-carousel-toggle" onClick={() => setPlaying((current) => !current)}>
+          {playing ? 'Pausar' : 'Reproducir'}
+        </button>
+      </div>
+    </>
+  );
+}
+
 const services = [
   { title: 'Movemento de terras', text: 'Preparamos o terreo para facer posible cada proxecto.', icon: 'terrain' },
   { title: 'Captacións de auga', icon: 'water' },
@@ -131,11 +183,7 @@ function App() {
 
       <main>
         <section className="hero" id="inicio">
-          <div className="hero-image" />
-          <div className="hero-content">
-            <div className="eyebrow hero-eyebrow"><span /> OBRA CIVIL &amp; CONSTRUCIÓN</div>
-            <h1>Remexemos<br /> <em>a terra</em></h1>
-          </div>
+          <HeroCarousel />
         </section>
 
         <section className="intro section-wrap" id="nos">
