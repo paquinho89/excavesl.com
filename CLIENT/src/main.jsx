@@ -16,15 +16,14 @@ const heroImages = [
 
 function HeroCarousel() {
   const [activeImage, setActiveImage] = useState(0);
-  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   useEffect(() => {
-    if (!playing) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const timer = window.setInterval(() => {
       setActiveImage((current) => (current + 1) % heroImages.length);
     }, 6000);
     return () => window.clearInterval(timer);
-  }, [playing]);
+  }, []);
 
   return (
     <>
@@ -52,9 +51,6 @@ function HeroCarousel() {
             onClick={() => setActiveImage(index)}
           />
         ))}
-        <button type="button" className="hero-carousel-toggle" onClick={() => setPlaying((current) => !current)}>
-          {playing ? 'Pausar' : 'Reproducir'}
-        </button>
       </div>
     </>
   );
@@ -63,7 +59,7 @@ function HeroCarousel() {
 const services = [
   { title: 'Movemento de terras', icon: 'terrain' },
   { title: 'Captacións de auga', icon: 'water' },
-  { title: 'Espazos públicos', text: 'Prazas, parques, fontes, beirarrúas...', icon: 'park' },
+  { title: 'Espazos públicos', text: 'Prazas, parques, fontes, rúas...', icon: 'park' },
   { title: 'Canalizacións', icon: 'pipes' },
   { title: 'Firmes de formigón, adoquín ou rega asfáltica', icon: 'road' },
   { title: 'Camiños e pistas', icon: 'path' },
@@ -230,6 +226,7 @@ function App() {
           <path d="M20 11.5a8.5 8.5 0 0 1-12.5 7.5L4 20l1-3.5a8.5 8.5 0 1 1 15-5Z" />
           <path d="M9 8.5c.3 2.8 2.7 5.2 5.5 5.5l1-1.2 1.8.9c-.2 1.1-.9 1.8-2 1.8-3.8-.2-7.5-3.9-7.7-7.7 0-1.1.7-1.8 1.8-2l.9 1.8L9 8.5Z" />
         </svg>
+        <span>WhatsApp</span>
       </a>
     </>
   );

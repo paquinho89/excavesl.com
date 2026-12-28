@@ -145,15 +145,6 @@ textarea:focus-visible {
   background: #fff;
 }
 
-.hero-carousel-toggle {
-  border: 1px solid rgba(255, 255, 255, .8);
-  padding: 8px 12px;
-  background: rgba(16, 23, 53, .5);
-  color: #fff;
-  font-size: 12px;
-  cursor: pointer;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-slide {
     transition: none;
@@ -284,23 +275,37 @@ textarea:focus-visible {
   left: 20px;
   bottom: 20px;
   z-index: 4;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: #137b43;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 18px;
+  background: var(--excave-blue);
   color: #fff;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(16, 23, 53, .2);
 }
 
 .whatsapp-float:hover {
-  background: #0e6235;
+  background: var(--excave-blue-bright);
 }
 
 .whatsapp-float svg {
-  width: 30px;
-  height: 30px;
+  width: 24px;
+  height: 24px;
+}
+
+@media (max-width: 500px) {
+  .whatsapp-float {
+    width: 52px;
+    padding: 0;
+  }
+
+  .whatsapp-float span {
+    display: none;
+  }
 }
 
 @media (max-width: 800px) {
