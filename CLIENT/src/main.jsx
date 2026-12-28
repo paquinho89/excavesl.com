@@ -192,7 +192,7 @@ function App() {
         <section className="services" id="servizos">
           <div className="section-wrap">
             <div className="section-heading"><div><h2>Do papel<br /><em>á realidade.</em></h2></div></div>
-            <div className="service-grid">{services.map((service) => <article className="service-card" key={service.title}><div className="service-top"><ServiceIcon type={service.icon} /></div><div><h3>{service.title}</h3>{service.text && <p>{service.text}</p>}</div><a href="#contacto" aria-label={`Consultar sobre ${service.title}`}><Arrow diagonal /></a></article>)}</div>
+            <div className="service-grid">{services.map((service) => <article className="service-card" key={service.title}><div className="service-top"><ServiceIcon type={service.icon} /></div><div><h3>{service.title}</h3>{service.text && <p>{service.text}</p>}</div></article>)}</div>
           </div>
         </section>
 
