@@ -48,6 +48,24 @@ Se falla o envío SMTP, a mensaxe segue gardada no panel de administración, rex
 
 Para comprobar o proxecto: `python BACKEND\manage.py test` desde a raíz e `npm run build` desde `CLIENT`. A compilación xérase en `CLIENT/dist`.
 
+## Despregamento en Railway
+
+Conecta o repositorio ao servizo de Railway e deixa o directorio raíz do servizo na raíz do proxecto. Railway usará o `Dockerfile` para compilar React, recoller os estáticos de Django e iniciar Gunicorn. Se hai un comando de inicio personalizado, elimínao para usar o do Dockerfile. As migracións execútanse ao iniciar o servizo.
+
+Antes do primeiro despregamento, engade un **volume** ao servizo e establece o punto de montaxe en `/data`. A base de datos SQLite gardarase dentro do volume; sen volume, a aplicación rexeitará o inicio en Railway para evitar perder mensaxes. O volume non se monta durante a compilación, polo que as migracións execútanse no inicio. Configura copias de seguridade do volume. Un volume limita o servizo a unha única réplica; para escalar, usa unha base de datos externa.
+
+Na sección **Variables** do servizo configura:
+
+- `DJANGO_DEBUG=0`
+- `DJANGO_SECRET_KEY`: unha clave aleatoria longa e exclusiva, gardada como segredo. Por exemplo, xéraa localmente con `python -c "import secrets; print(secrets.token_urlsafe(64))"`.
+- `DJANGO_ALLOWED_HOSTS`: nomes de dominio separados por comas, sen `https://`, por exemplo `excavesl.com,www.excavesl.com,exemplo.up.railway.app`.
+- `DJANGO_CSRF_TRUSTED_ORIGINS`: orixes HTTPS separadas por comas, por exemplo `https://excavesl.com,https://www.excavesl.com,https://exemplo.up.railway.app`.
+- `DJANGO_EMAIL_HOST_USER` e `DJANGO_EMAIL_HOST_PASSWORD`: credenciais SMTP configuradas como segredos, tal como se explica arriba.
+
+Substitúe os dominios de exemplo polos reais. Railway proporciona `PORT` e `RAILWAY_VOLUME_MOUNT_PATH` automaticamente. Xera ou configura o dominio público en Railway e volve despregar despois de gardar as variables e o volume. Comproba a páxina, os seus recursos, o panel `/admin/` e o envío do formulario. Para crear unha conta de administración executa `python BACKEND/manage.py createsuperuser` no contorno do servizo co volume montado.
+
+Unha base de datos SQLite existente non se copia automaticamente ao volume. Se precisas conservar mensaxes anteriores, fai unha copia segura e restaura a base de datos no volume antes de usala; non a subas ao repositorio.
+
 ## Antes de publicar
 
-Esta é unha base de desenvolvemento, non unha configuración de produción completa. Revisa os textos e dereitos das fotografías, engade os datos reais e os textos legais e de privacidade adecuados, e establece unha política de conservación e acceso ás mensaxes. Configura HTTPS, copias de seguridade, protección contra abuso do formulario e os axustes de seguridade de Django. Establece `DJANGO_DEBUG=0`, unha `DJANGO_SECRET_KEY` segura e `DJANGO_ALLOWED_HOSTS` cos dominios permitidos. Configura un servidor para servir a compilación de Vite e redirixir `/api/` e `/admin/` a Django baixo a mesma orixe, ademais dos ficheiros estáticos de administración (`python BACKEND\manage.py collectstatic` desde a raíz). Consulta a lista de comprobación de despregamento de Django antes de publicar.
+Esta é unha base de desenvolvemento, non unha configuración de produción completa. Revisa os textos e dereitos das fotografías, engade os datos reais e os textos legais e de privacidade adecuados, e establece unha política de conservación e acceso ás mensaxes. Configura HTTPS, copias de seguridade, protección contra abuso do formulario e os axustes de seguridade de Django. Consulta a lista de comprobación de despregamento de Django antes de publicar.

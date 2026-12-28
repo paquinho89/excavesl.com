@@ -1,5 +1,7 @@
 import json
 import smtplib
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from django.core import mail
@@ -7,6 +9,19 @@ from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
 from .models import ContactMessage
+
+
+class FrontendTests(TestCase):
+    def test_index_serves_built_frontend(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            dist = root / "CLIENT" / "dist"
+            dist.mkdir(parents=True)
+            (dist / "index.html").write_text("<html>Excave</html>", encoding="utf-8")
+            with override_settings(BASE_DIR=root):
+                response = self.client.get(reverse("index"))
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(b"".join(response.streaming_content), b"<html>Excave</html>")
 
 
 @override_settings(
